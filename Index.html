@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask the wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <video id="bg" autoplay muted loop playinline src="motionpage-dot-orbit.mp4"></video>
+
+    <main>
+        <h1> Ask the wheel </h1>
+        <input id="question" maxlength="90" placeholder="type your question!!" aria-label="your question ">
+        <div class="booth">
+            <div id="pointer" class="pointer"></div>
+            <div id="wheel">
+                <span>Yes</span>
+                <span>No</span>
+                <span>Maybe</span>
+            </div>
+            <div id="stamp" hidden></div>
+        </div>
+
+        <button id="spin">Hold to spin</button>
+        <p id="result" aria-live="polite">Go on, ask..</p>
+
+        <label for="options">Your own choices, one per line !</label>
+        <textarea id="options" rows="3">Yes
+         No
+         Maybe</textarea>
+
+        <ul id="history"></ul>
+
+    </main>
+    <audio id="tick" src="tick.mp3" preload="auto"></audio>
+    <audio id="stampSound" src="stamp.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
