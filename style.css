@@ -1,4 +1,4 @@
-@font-face {font-family: combo; src: url("Combo-Regular.ttf"); }
+@font-face {font-family: Combo; src: url("Combo-Regular.ttf"); }
 @font-face {font-family: Girl; src: url("TheGirlNextDoor-Regular.ttf"); }
 *{box-sizing: border-box; }
 
@@ -40,13 +40,82 @@ input, textarea {
     text-align: center;
     background: #fff3d6;
     border: 3px solid #111;
+    border-radius: 14px 6px 12px 8px;
+
+}
+.booth { position: relative; margin-top: 18px; }
+.pointer {
+    position: relative;
+    z-index: 1;
+    width: 0;
+    margin : 0 auto -14px;
+    border-left: 15p solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 32px solid #fff3d6;
+    
+}
+#wheel {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+    border: 7px solid #fff3d6;
+    border-radius: 49%;
+    background: conic-gradient(#57c9a3 0 120deg, #f27d6b 120deg 240deg, #f5c04a 240deg);
+    transition: transform 3.5s cubic-bezier(.15, .8, .2, 1);
+
+}
+#wheel span {
+    position: absolute;
+    top: calc(50% - 18px);
+    left: calc(50% - 45px);
+    width: 90px;
+    line-height: 36px;
+    font-family: Combo, cursive;
+    color: #111;
+}
+
+#wheel span:nth-child(1) { transform: rotate(60deg) translateY(-80px) rotate(-60deg); }
+#wheel span:nth-child(2) { transform: rotate(180deg) translateY(-80px) rotate(-180deg); }
+#wheel span:nth-child(3) { transform: rotate(300deg) translateY(-80px) rotate(-300deg); }
+
+#stamp {
+    position: absolute;
+    top: 50;
+    left: 50;
+    padding: 6px 20px;
+    font: 2.5rem Combo, cursive;
+    color: #111;
+    background: #fff3d6;
+    border: 5px solid #c0392b;
+    border-radius: 8px;
+    transform: translate(-50%, -50%) rotate(-12deg);
+
+}
+[hidden] {display: none;}
+
+button {
+    margin-top: 20px;
+    padding: 8px 36px;
+    font: 1.5rem Combo, cursive;
+    color: #111;
+    background: #f5c04a;
+    border: 3px solid #111;
     border-radius: 8px 16px 10px 18px;
     box-shadow: 4px 4px 0 #fff3d6;
     cursor: pointer;
-
 }
-button:active { transform: translate(4px, 4px); box-shadow: none; }
+
+button:active {transform: translate(4px, 4px); box-shadow: none; }
+
 #result { min-height: 3em; }
+#result, label { 
+    font-size: 1.4rem;
+    font-family: Combo, cursive;
+    font-weight: 70;
+    min-height:0;
+    margin: 20px 0;
+ }
 
 label { display: block; margin-bottom: 6px; }
 
