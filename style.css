@@ -20,7 +20,7 @@ body {
     z-index: -1;
 }
 
-main{
+main {
     width: min(90%, 340px);
     margin: 0 auto;
     padding: 24px 0;
@@ -49,7 +49,7 @@ input, textarea {
     z-index: 1;
     width: 0;
     margin : 0 auto -14px;
-    border-left: 15p solid transparent;
+    border-left: 15px solid transparent;
     border-right: 15px solid transparent;
     border-top: 32px solid #fff3d6;
     
@@ -81,8 +81,8 @@ input, textarea {
 
 #stamp {
     position: absolute;
-    top: 50;
-    left: 50;
+    top: 50%;
+    left: 50%;
     padding: 6px 20px;
     font: 2.5rem Combo, cursive;
     color: #111;
