@@ -16,7 +16,7 @@ let saved = { history: [], tally: {} };
 try { saved= JSON.parse(localStorage.getItem("wheel")) || saved; } catch {}
 
 const modeLabel = document.createElement("label");
-modeLabel.innerHTML = '<input type="checkbox" style="width:auto"> best of three';
+modeLabel.innerHTML = '<input type="checkbox" style="width:auto"> best of three<br><small> Tick it and keep spinning: first answer to show up twice wins.</small>';
 const mode = modeLabel.firstChild;
 const tally = document.createElement("p");
 result.after(modeLabel, tally);
@@ -28,7 +28,7 @@ function play(id) {
 }
 
 function drawWheel() {
-    const typed = options.ariaValueMax.split("\n").map(t => t.trim()).filter(Boolean).slice(0, 8);
+    const typed = options.value.split("\n").map(t => t.trim()).filter(Boolean).slice(0, 8);
     if (typed.length < 2) return;
     choices = typed;
     rounds = [];
@@ -39,7 +39,7 @@ function drawWheel() {
     const parts = choices.map((word, i) => { 
      const mid = ( i + 0.5) * size;
      const span = document.createElement("span");
-     span.textContent = word.slice
+     span.textContent = word.slice(0, 10);
      span.style.transform = `rotate(${mid}deg) translateY(-85px) rotate(${-mid}deg)`;
      wheel.append(span);
      return `${colors[i]} ${i * size}deg ${(i + 1) * size}deg`;
@@ -47,4 +47,104 @@ function drawWheel() {
     });
     wheel.style.background = `conic-gradient(${parts.join(",")})`;
 }
+
+function sliceAtPointer(deg) {
+    return Math.floor(((360 - ( deg % 360)) % 360) /(360 / choices.length));
+}
+
+ function showSaved() {
+    list.innerHTML = "";
+    saved.history.forEach(text => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        list.append(item);
+    });
+    tally.textContent = Object.entries(saved.tally).map(([w, n]) => `${w}: ${n}`).join(" . ");
+
+ }
+ function startHold() {
+    if (spinning || holdStart) return;
+    if (!question.value.trim()) {
+        result.textContent = "Type a question first.";
+        return;
+    }
+ holdStart = Date.now();
+ result.textContent = "Keep holding...";
+}
+
+function release() {
+    if (!holdStart) return;
+    const power = Math.min((Date.now() - holdStart) / 1500, 1);
+    holdStart = 0;
+    spin(power);
+
+}
+
+function spin(power) {
+ spinning = true;
+ button.disabled = options.disabled = mode.disabled = true;
+ stamp.hidden = true;
+ result.textContent = "Thinking..";
+
+ const from = angle;
+ const distance = 1440 + power * 1440 + Math.random() * 360;
+ const duration = 3000 + power * 2000;
+ const start = performance.now();
+ let last = sliceAtPointer(from);
+
+ function frame(now) {
+    const t = Math.min((now - start) / duration, 1);
+    angle = from + distance * (1 - Math.pow(1 - t, 3));
+    wheel.style.transform = `rotate(${angle}deg)`;
+    const current = sliceAtPointer(angle);
+    if(current !== last) {
+        last = current;
+        play("tick");
+        pointer.animate([{ rotate: "-25deg "}, { rotate: "0deg"}], 120);
+    }
+    if (t < 1) requestAnimationFrame(frame);
+    else finish(choices[current]);
+ }
+requestAnimationFrame(frame);
+
+}
+function finish(word) {
+    spinning = false;
+    button.disabled = options.disabled = mode.disabled = false;
+    if (mode.checked) {
+        rounds.push(word);
+        const wins = rounds.filter(w => w === word).length;
+        if (wins < 2 && rounds.length < 3) {
+            result.textContent = `Round ${rounds.length}: ${word}. spin again.`;
+            return;
+        }
+        rounds = [];
+        if (wins <2) {
+            result.textContent = "Three diffrent answers. start over!";
+            return;
+        }
+    }
+    const lines = quotes[word.toLowerCase()] || [`The wheel picks ${word}.`, `${word}. Done deal~`];
+    result.textContent = lines[Math.floor(Math.random() * lines.length)];
+    stamp.textContent = word;
+    stamp.hidden = false;
+    play("stampSound");
+    document.querySelector("main").animate(
+        [{ translate: "-6px"}, { translate: "6px" }, { translate: "0"}], 200);
+
+        saved.history = [`${question.value.trim()}: ${word}`, ...saved.history].slice(0, 5);
+        saved.tally[word] = (saved.tally[word] || 0) + 1;
+        try { localStorage.setItem("wheel", JSON.stringify(saved)); } catch{}
+        showSaved();
+
+}
+button.addEventListener("pointerdown", startHold);
+window.addEventListener("pointerup", release);
+button.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ")startHold(); });
+button.addEventListener("keyup", release);
+options.addEventListener("input", drawWheel);
+mode.addEventListener("change", () => rounds = []);
+wheel.style.transition = "none";
+drawWheel();
+showSaved();
 
