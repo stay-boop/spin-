@@ -16,7 +16,7 @@ let saved = { history: [], tally: {} };
 try { saved= JSON.parse(localStorage.getItem("wheel")) || saved; } catch {}
 
 const modeLabel = document.createElement("label");
-modeLabel.innerHTML = '<input type="checkbox" style="width:auto"> best of three<br><small> Tick it and keep spinning: first answer to show up twice wins.</small>';
+modeLabel.innerHTML = '<input type="checkbox" style="width:auto"> best of three<br><small> {Tick it and keep spinning: first answer to show up twice wins.}</small>';
 const mode = modeLabel.firstChild;
 const tally = document.createElement("p");
 result.after(modeLabel, tally);
@@ -147,4 +147,3 @@ mode.addEventListener("change", () => rounds = []);
 wheel.style.transition = "none";
 drawWheel();
 showSaved();
-

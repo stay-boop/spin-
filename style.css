@@ -142,3 +142,7 @@ main p:not(#result){
     font-family: Combo, cursive;
     font-size: 1.5rem;
 }
+
+label:has(input) { display: flex; align-items: center; justify-content: center; gap: 5px; }
+label:has(input) span { white-space: nowrap; }
+label:had(input) small {font-size: 1.5rem; text-align: left; max-width: 150px; }
