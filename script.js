@@ -147,3 +147,77 @@ mode.addEventListener("change", () => rounds = []);
 wheel.style.transition = "none";
 drawWheel();
 showSaved();
+
+// confetti and rain
+
+function shower(isRain) {
+    for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("div");
+        Object.assign(piece.style, {
+            position: "fixed", top: "-20px", pointerEvents: "none",
+            left: Math.random() * 100 + "vw",
+            width: isRain ? "3px" : "10px",
+            height: isRain ? "18px" : "10px",
+            background: isRain ? "#7fa8f0" : colors[i % colors.length]
+            
+        });
+        document.body.append(piece);
+        piece.animate(
+            [{ translate: "0 0", rotate: "0deg"}, { translate: "0 110vh", rotate: isRain ? "0deg" : "540deg" }],
+            { duration: 900 + Math.random() * 1200, delay: Math.random() * 500, fill: "backwards" }
+        ).onfinish = () => piece.remove();
+    }
+}
+
+// save the verdict as a pic
+
+const saveButton = document.createElement("button");
+saveButton.textContent = "save my fortune";
+saveButton.hidden = true;
+tally.after(saveButton);
+
+saveButton.addEventListener("click", () => {
+    const card = document.createElement("canvas");
+    card.width = 800;
+    card.height = 500;
+    const pen = card.getContext("2d");
+    pen.fillstyle = "#fff3d6";
+    pen.fillReact(0, 0, 800, 500);
+    pen.fillStyle = "#111";
+    pen.textAlign = "center";
+    pen.font = "40px Combo";
+    pen.fillText("The wheel has spoken", 400, 100);
+    pen.fillText(question.value.trim(), 400, 360, 740);
+    pen.font = "100px Combo";
+    pen.fillText(stamp.textContent, 400, 300, 740);
+    const link = document.createElement("a");
+    link.download = "my-fortune.png";
+    link.href = card.toDataURL();
+    link.click();
+});
+
+// run extras after each final verdict
+
+const oldFinish = finish;
+finish = word => {
+    oldFinish(word);
+    if (stamp.hidden) return;
+    saveButton.hidden = false;
+    if (word.toLowerCase() === "yes") shower(false);
+    if (word.toLowerCase() == "no") shower(true);
+}
+
+// dramatic zoom 
+
+const oldSpin = spin;
+spin = power => {
+    saveButton.hidden = true;
+    oldSpin(power);
+    setTimeout(() => {
+        document.querySelector(".booth").animate(
+            [{ scale: 1 }, { scale: 1.12 }, { scale: 1}], 1400);
+            $("bg").animate(
+                [{ filter: "brightness(1)"}, {filter: "brightness(.35)" },{ filter: "brightness(1)"}], 1400);
+    }, 1800 + power * 2000);
+};
+
