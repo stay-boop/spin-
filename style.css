@@ -125,6 +125,8 @@ label { display: block; margin-bottom: 6px; }
     background: #fff3d6;
     color: #111;
     transform: rotate(1.5deg);
+    border-radius: 12px;
+    text-shadow: none;
 
 }
 
@@ -145,4 +147,4 @@ main p:not(#result){
 
 label:has(input) { display: flex; align-items: center; justify-content: center; gap: 5px; }
 label:has(input) span { white-space: nowrap; }
-label:had(input) small {font-size: 1.5rem; text-align: left; max-width: 150px; }
+label:has(input) small {font-size: 1.5rem; text-align:center; max-width: 700px; }
